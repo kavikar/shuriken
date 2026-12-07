@@ -26,6 +26,10 @@ jobs:
         working-directory: projects/jira/xray-regression-planner
         run: python -m pytest tests/ -q
 
+      - name: Results preflight tests
+        working-directory: projects/jira/testExecutioner
+        run: python -m pytest preflight/tests -q
+
       # Catches a syntax error anywhere in the tree, including the CI helpers
       # and menu tools that have no tests of their own.
       - name: Compile every Python file

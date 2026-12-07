@@ -139,3 +139,10 @@ TE-10085,BLOCKED,Store closed for maintenance,
 3. **Unmatched keys** — Tests not found in the TE are skipped with a warning
 4. **Excel CSV exports** — May prefix discount with `'` (text escape) — auto-stripped
 5. **Don't confuse TE with Test Set** — `--te` expects a Test Execution key, not a Test Set
+
+---
+
+## Before any upload
+
+Run `python preflight/check_results.py <results> <te-export.json>` (see the `results-upload` skill in `.claude/skills/`).
+It fails on keys missing from the TE, duplicate keys, unknown statuses, and FAIL/BLOCKED rows without notes. It reads files only; no network.

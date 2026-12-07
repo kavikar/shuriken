@@ -208,3 +208,12 @@ User provides scope
 5. **Description field is ADF** — Never push plain text to Jira description. Always use ADF format.
 6. **"auto-discount" is not valid** — The correct GENERIC category is `offers-deals`.
 7. **Corporate SSL** — Always set `NODE_TLS_REJECT_UNAUTHORIZED=0`.
+
+---
+
+## Comet prompt rules (moved from the root CLAUDE.md)
+
+- Write Comet prompts as executable natural-language steps with clear evidence checkpoints.
+- Don't use DevTools, MCP or tooling language in Comet prompts: it causes execution refusals.
+- Enforce one offer per order and explicit PASS/FAIL/BLOCKED criteria in every prompt.
+- Keep active prompt files in place; archive only historical or generated ones.

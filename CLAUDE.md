@@ -33,38 +33,30 @@ store data, or issue keys. Keep it that way.
 - Menu Mapping Validator, Menu Delta Analyzer, Unmapped Product Checker
 - OTP Retriever, Version Compare (Quick Bites)
 
-## Must-Have Agent Skills (For Your Workflow)
-- Context loading skill: quickly read TE scope, pending statuses, and prior batch history before taking action.
-- Prompt adaptation skill: convert raw test definitions into Comet-ready prompts that execute reliably (no tool-mismatch framing).
-- Execution triage skill: identify what is truly pending (EXECUTING/TODO/BLOCKED/Not-Applicable) and prioritize highest-impact reruns.
-- Jira/Xray API skill: fetch live data, map test keys accurately, and avoid manual copy errors when building or updating runs.
-- Status update skill: normalize mixed result formats into clean PASS/FAIL/BLOCKED/TODO payloads and upload safely.
-- Evidence governance skill: enforce screenshot checkpoints, confirmation capture, and defect-ready notes for each failed/blocked case.
-- Targeted-offer handling skill: account for eligibility gates, daypart/date constraints, and proper BLOCKED vs FAIL decisions.
-- Report synthesis skill: produce mini summaries plus consolidated final tables with discount math and order-level traceability.
-- Safe cleanup skill: archive generated artifacts by date, keep active files discoverable, and never destroy execution evidence.
-- Recovery skill: when a run is interrupted, resume from latest TE/export state and regenerate only the missing pieces.
+## Agent skills (`.claude/skills/`)
 
-## Agent Do/Don't Rules
+| Skill | Use it for | Changes Xray? |
+|---|---|---|
+| `te-status` | Read a TE: what is pending, upload gaps, next batch. Start here. | No |
+| `results-upload` | Results file → preflight check → dry run → approved upload → verify | Yes, after approval |
+| `failure-verdict` | FAIL vs BLOCKED vs rerun for one failed test, with a defect-ready note | No |
+| `improvement-scan` | Evidence-backed improvement backlog in `docs/IMPROVEMENTS.md` | No |
 
-### Do
-- Do read current TE status first and act only on pending/in-scope tests.
-- Do prefer API-based data retrieval (Jira/Xray) over manual copy/paste.
-- Do generate Comet prompts in executable natural-language format with clear evidence checkpoints.
-- Do enforce one-offer-per-order and explicit PASS/FAIL/BLOCKED criteria.
-- Do preserve confirmation numbers, discount amounts, and notes in every summary.
-- Do use archive-first cleanup (move files, do not delete) with date-stamped folders.
-- Do keep active prompt files in place and archive only historical/generated artifacts.
-- Do provide deterministic output formats so uploads and reports are repeatable.
+The older skill list mapped onto these: context loading, triage and recovery → `te-status`;
+status update, Jira/Xray API and evidence governance → `results-upload`; targeted-offer
+handling → `failure-verdict`. Comet prompt rules live in
+`projects/jira/testCaseFullMeal/CLAUDE.md`. Report synthesis and safe cleanup are not
+skills yet (see `docs/IMPROVEMENTS.md`).
 
-### Don't
-- Don't use DevTools/MCP/tooling language in Comet prompts that causes execution refusal.
-- Don't update Xray statuses without matching test keys in the active TE.
-- Don't mark targeted offers as FAIL when the offer is not visible; use BLOCKED with evidence.
-- Don't mix multiple offers in a single order unless a test explicitly requires it.
-- Don't overwrite or remove prior evidence artifacts; archive them.
-- Don't run destructive cleanup commands in reports folders.
-- Don't change store/account constants casually; keep environment contracts stable.
+## Rules that apply everywhere
+- Read the TE's live state before acting; act only on keys in it.
+- Prefer API retrieval (Jira/Xray) over copy/paste; never hand-type test keys.
+- Never change Xray without a dry run and an explicit approval for that TE.
+- A targeted offer that is not visible is BLOCKED with evidence, never FAIL.
+- One offer per order unless a test says otherwise.
+- Keep confirmation numbers, discount amounts and notes in every summary.
+- Archive, never delete, execution evidence and generated reports (date-stamped folders). No destructive commands in report folders.
+- Keep store/account constants and output formats stable, so uploads and reports are repeatable.
 
 ## Jira/Xray Issue Type IDs
 - 10314: Test

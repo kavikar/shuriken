@@ -6,8 +6,8 @@ against this repo. Process: `.claude/skills/improvement-scan/SKILL.md`.
 ## Next up
 | # | Improvement | Verdict | Effort | Evidence |
 |---|---|---|---|---|
-| 1 | Turn the "Must-Have Agent Skills" list into real skills | Adopt | M | `CLAUDE.md` lists 10 skills; `.claude/skills/` did not exist before this scan |
-| 2 | Slim the root `CLAUDE.md`; move Comet and Xray rules into the project folders | Adopt | S | Root is 106 lines; `testCaseFullMeal/` and `testExecutioner/` already have their own `CLAUDE.md` |
+| 1 | Turn the "Must-Have Agent Skills" list into real skills | Done: 3 skills + preflight check | M | `CLAUDE.md` lists 10 skills; `.claude/skills/` did not exist before this scan |
+| 2 | Slim the root `CLAUDE.md`; move Comet and Xray rules into the project folders | Done (106 → 91 lines) | S | Root is 106 lines; `testCaseFullMeal/` and `testExecutioner/` already have their own `CLAUDE.md` |
 | 3 | Grade generated test cases and Comet prompts with AERE | Prototype | M | `testCaseFullMeal/src/generators/comet-prompt-generator.ts` has no quality check on its output |
 | 4 | Inject Jira/Xray credentials from a secrets manager instead of `.env` | Later | M | `CLAUDE.md` "Environment": `.env required for Jira/Xray credentials` |
 
@@ -36,6 +36,16 @@ against this repo. Process: `.claude/skills/improvement-scan/SKILL.md`.
   PASS/FAIL/BLOCKED criteria) before any LLM judge.
 - **How we'll know**: an AERE gate runs in CI on the generator's sample output.
 
+### 5. Upload guard in the uploader itself (new)
+- **Problem** (verified): `results-uploader.ts --upload` skips keys that are not in the TE
+  and carries on. With the wrong TE and a partial overlap, it updates the overlap silently.
+- **Proposal**: add `--max-unmatched N` (default: current behaviour) and use 0 in the
+  `results-upload` skill. Needs a test against a recorded Xray response; not done because
+  no Xray sandbox was available.
+
+### 6. Report synthesis and safe cleanup skills (from the old list)
+- **Verdict**: Later. Both are useful but need a look at real report formats first.
+
 ## Considered and rejected
 | Idea | Why not |
 |---|---|
@@ -46,3 +56,5 @@ against this repo. Process: `.claude/skills/improvement-scan/SKILL.md`.
 ## Done
 | Item | Commit |
 |---|---|
+| #1 skills `te-status`, `results-upload`, `failure-verdict`; `preflight/check_results.py` with 5 tests in CI | this branch |
+| #2 root CLAUDE.md scoped; Comet rules moved to testCaseFullMeal | this branch |
