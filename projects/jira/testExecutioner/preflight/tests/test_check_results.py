@@ -40,7 +40,7 @@ def test_every_problem_kind_is_reported() -> None:
     rows = [
         cr.Row("TE-10083", "PASS"),
         cr.Row("TE-10083", "PASS"),          # duplicate
-        cr.Row("TE-10999", "PASS"),          # not in TE
+        cr.Row("TE-10110", "PASS"),          # not in TE
         cr.Row("TE-10084", "MAYBE"),         # unknown status
         cr.Row("TE-10085", "FAIL"),          # no defect/comment
         cr.Row("TE-10086", "BLOCKED"),       # no comment
@@ -52,7 +52,7 @@ def test_every_problem_kind_is_reported() -> None:
 
 
 def test_allow_unmatched_downgrades_only_that_check() -> None:
-    rep = cr.check([cr.Row("TE-10999", "PASS")], {"TE-10083"}, allow_unmatched=True)
+    rep = cr.check([cr.Row("TE-10110", "PASS")], {"TE-10083"}, allow_unmatched=True)
     assert rep.ok
 
 
